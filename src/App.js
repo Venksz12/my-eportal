@@ -1,4 +1,5 @@
 // src/App.js
+import StudyTimer from './components/StudyTimer';
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
@@ -12,13 +13,13 @@ import Quizzes from './pages/Quizzes';
 import TakeQuiz from './pages/TakeQuiz';
 import Profile from './pages/Profile';
 import './styles/App.css';
-
 function App() {
   return (
     <Router>
       <AuthProvider>
         <div className="App">
           <Navbar />
+          <StudyTimer />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
@@ -34,5 +35,4 @@ function App() {
     </Router>
   );
 }
-
 export default App;
