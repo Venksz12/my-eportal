@@ -1,11 +1,34 @@
 // src/pages/Home.js
-import React from 'react';
+import React, { useState, useEffect } from 'react'; // <-- ADDED useState and useEffect
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import '../styles/home.css';
 
 const Home = () => {
-  const { currentUser, userProfile } = useAuth();
+  const { currentUser } = useAuth();
+  
+  // --- NEW CODE ---
+  // 1. Create state to store the content
+  const [content, setContent] = useState([]);
+
+  // 2. Use useEffect to fetch data when the component loads
+  useEffect(() => {
+    // Define the function to fetch data
+    const fetchContent = async () => {
+      try {
+        // Call the backend API you just built
+        const response = await fetch('http://localhost:5000/api/content');
+        const data = await response.json();
+        setContent(data); // Update our state with the fetched data
+      } catch (error) {
+        console.error('Error fetching content:', error);
+      }
+    };
+
+    fetchContent(); // Call the function
+  }, []); // The empty array [] means this effect runs only once
+  // --- END OF NEW CODE ---
+
 
   return (
     <div className="home-container">
@@ -103,8 +126,40 @@ const Home = () => {
           </div>
         </div>
       </div>
+
+      {/* --- NEW SECTION TO DISPLAY BACKEND DATA --- */}
+      <div className="features-section">
+        <h2>Content from our Backend</h2>
+        <div className="content-list" style={{ maxWidth: '700px', margin: 'auto' }}>
+          {content.length > 0 ? (
+            content.map((item) => (
+              <div key={item.id} className="content-item" style={contentItemStyle}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))
+          ) : (
+            <p>Loading content from backend...</p>
+          )}
+        </div>
+      </div>
+      {/* --- END OF NEW SECTION --- */}
+
     </div>
   );
 };
+
+// --- NEW STYLES (can be moved to your .css file) ---
+const contentItemStyle = {
+  backgroundColor: '#f9f9f9', // A light background for the card
+  border: '1px solid #ddd',
+  borderRadius: '8px',
+  padding: '16px',
+  marginBottom: '16px',
+  textAlign: 'left',
+  boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
+  color: '#333' // Darker text for readability
+};
+// --- END OF NEW STYLES ---
 
 export default Home;
