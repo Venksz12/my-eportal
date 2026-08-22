@@ -1090,10 +1090,6 @@ The backend package currently declares the **ISC** license. Before publishing th
 
 ---
 
-# 👨‍💻 Author
-
-**Venksz12**
-
 GitHub:
 
 **https://github.com/Venksz12/my-eportal**
